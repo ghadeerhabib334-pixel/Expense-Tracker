@@ -31,7 +31,7 @@ export const BudgetCard = () => {
               </div>
             )}
           </div>
-          <div className="text-right">
+          <div className="ml-auto text-right">
             <div className="text-sm text-blue-100 mb-1">Spent Today</div>
             <div className="text-xl sm:text-2xl font-bold">{formatCurrency(dailySpent)}</div>
           </div>
@@ -68,7 +68,7 @@ export const BudgetCard = () => {
             <h3 className="text-sm font-medium text-purple-100 mb-1">Monthly Limit</h3>
             <div className="text-2xl sm:text-3xl font-bold">{formatCurrency(budget.monthlyLimit)}</div>
           </div>
-          <div className="text-right">
+          <div className="ml-auto text-right">
             <div className="text-sm text-purple-100 mb-1">Spent This Month</div>
             <div className="text-xl sm:text-2xl font-bold">{formatCurrency(monthlySpent)}</div>
           </div>
