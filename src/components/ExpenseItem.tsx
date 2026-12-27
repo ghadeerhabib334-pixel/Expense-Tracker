@@ -22,7 +22,7 @@ export const ExpenseItem = ({ expense, onEdit, onDelete }: ExpenseItemProps) => 
           style={{ backgroundColor: category.color }}
         />
         <div className="flex-1 min-w-0">
-          <div className="font-medium text-gray-900 dark:text-white">{category.name}</div>
+          <div className="font-medium text-gray-900 dark:text-white truncate">{category.name}</div>
           <div className="text-sm text-gray-500 dark:text-gray-400 truncate">
             {expense.note ? (
               <span>
@@ -35,7 +35,7 @@ export const ExpenseItem = ({ expense, onEdit, onDelete }: ExpenseItemProps) => 
           </div>
         </div>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 ml-2 flex-shrink-0">
         <span className="font-semibold text-gray-900 dark:text-white">
           {formatCurrency(expense.amount)}
         </span>
