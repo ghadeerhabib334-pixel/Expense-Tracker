@@ -12,6 +12,16 @@ const THEME_KEY = 'expense-tracker-theme';
 const WALLET_TOTAL_KEY = 'expense-tracker-wallet-total';
 const SOURCES_KEY = 'expense-tracker-sources';
 
+/** Deletes account data, passwords included, that versions with a sign-in page left in the browser. */
+export const removeOldAccountData = (): void => {
+  try {
+    localStorage.removeItem('expense-tracker-users');
+    localStorage.removeItem('expense-tracker-current-user');
+  } catch (error) {
+    console.error('Failed to remove old account data:', error);
+  }
+};
+
 export const loadExpenses = (): Expense[] => {
   try {
     const data = localStorage.getItem(STORAGE_KEY);

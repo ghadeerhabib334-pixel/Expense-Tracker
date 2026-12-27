@@ -4,27 +4,24 @@ import { Dashboard } from './pages/Dashboard';
 import { Reports } from './pages/Reports';
 import { Settings } from './pages/Settings';
 import { Sources } from './pages/Sources';
-import { Login } from './pages/Login';
 import { BottomNav } from './components/BottomNav';
-import { ProtectedRoute } from './components/ProtectedRoute';
 import { useState, useEffect } from 'react';
 import { ExpenseForm } from './components/ExpenseForm';
 import { IncomeForm } from './components/IncomeForm';
 import { Expense } from './types/Expense';
 import { Income } from './types/Income';
-import { useAuthStore } from './store/authStore';
+import { useExpensesStore } from './store/expensesStore';
 
 function App() {
   const [showExpenseForm, setShowExpenseForm] = useState(false);
   const [showIncomeForm, setShowIncomeForm] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | undefined>();
   const [editingIncome, setEditingIncome] = useState<Income | undefined>();
-  const loadAuth = useAuthStore((state) => state.loadAuth);
-  const currentUser = useAuthStore((state) => state.currentUser);
+  const loadData = useExpensesStore((state) => state.loadData);
 
   useEffect(() => {
-    loadAuth();
-  }, [loadAuth]);
+    loadData();
+  }, [loadData]);
 
   const handleCloseExpenseForm = () => {
     setShowExpenseForm(false);
@@ -40,41 +37,13 @@ function App() {
     <ThemeProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={currentUser ? <Navigate to="/" replace /> : <Login />} />
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/sources"
-            element={
-              <ProtectedRoute>
-                <Sources />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/reports"
-            element={
-              <ProtectedRoute>
-                <Reports />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/settings"
-            element={
-              <ProtectedRoute>
-                <Settings />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/sources" element={<Sources />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        {currentUser && <BottomNav />}
+        <BottomNav />
         {showExpenseForm && (
           <ExpenseForm
             onClose={handleCloseExpenseForm}
