@@ -1,4 +1,4 @@
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, TooltipProps, Legend } from 'recharts';
 import { Expense } from '../types/Expense';
 import { useExpensesStore } from '../store/expensesStore';
 import { getMonthlyExpenses, getCategoryTotals, formatCurrency } from '../utils/calculations';
@@ -18,6 +18,8 @@ export const Charts = ({ expenses }: ChartsProps) => {
     color: category.color,
   })).filter(item => item.value > 0);
 
+  const chartTotal = chartData.reduce((sum, item) => sum + item.value, 0);
+
   if (chartData.length === 0) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
@@ -29,12 +31,12 @@ export const Charts = ({ expenses }: ChartsProps) => {
     );
   }
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: TooltipProps<number, string>) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
           <p className="font-semibold text-gray-900 dark:text-white">{payload[0].name}</p>
-          <p className="text-blue-600 dark:text-blue-400">{formatCurrency(payload[0].value)}</p>
+          <p className="text-blue-600 dark:text-blue-400">{formatCurrency(payload[0].value ?? 0)}</p>
         </div>
       );
     }
@@ -50,8 +52,6 @@ export const Charts = ({ expenses }: ChartsProps) => {
             data={chartData}
             cx="50%"
             cy="50%"
-            labelLine={false}
-            label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
             outerRadius={80}
             fill="#8884d8"
             dataKey="value"
@@ -61,6 +61,13 @@ export const Charts = ({ expenses }: ChartsProps) => {
             ))}
           </Pie>
           <Tooltip content={<CustomTooltip />} />
+          <Legend
+            wrapperStyle={{ fontSize: 13 }}
+            formatter={(name: string) => {
+              const value = chartData.find((item) => item.name === name)?.value ?? 0;
+              return `${name} ${((value / chartTotal) * 100).toFixed(0)}%`;
+            }}
+          />
         </PieChart>
       </ResponsiveContainer>
     </div>

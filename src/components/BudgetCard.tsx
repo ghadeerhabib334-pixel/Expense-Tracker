@@ -21,10 +21,10 @@ export const BudgetCard = () => {
     <div className="space-y-4">
       {/* Daily Budget Card */}
       <div className="bg-gradient-to-br from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 rounded-xl p-6 text-white">
-        <div className="flex justify-between items-start mb-4">
+        <div className="flex flex-wrap justify-between items-start gap-x-4 gap-y-2 mb-4">
           <div>
             <h3 className="text-sm font-medium text-blue-100 mb-1">Daily Limit</h3>
-            <div className="text-3xl font-bold">{formatCurrency(effectiveDailyLimit)}</div>
+            <div className="text-2xl sm:text-3xl font-bold">{formatCurrency(effectiveDailyLimit)}</div>
             {carryover > 0 && (
               <div className="text-xs text-blue-200 mt-1">
                 Base: {formatCurrency(budget.dailyLimit)} + Carryover: {formatCurrency(carryover)}
@@ -33,7 +33,7 @@ export const BudgetCard = () => {
           </div>
           <div className="text-right">
             <div className="text-sm text-blue-100 mb-1">Spent Today</div>
-            <div className="text-2xl font-bold">{formatCurrency(dailySpent)}</div>
+            <div className="text-xl sm:text-2xl font-bold">{formatCurrency(dailySpent)}</div>
           </div>
         </div>
 
@@ -63,14 +63,14 @@ export const BudgetCard = () => {
 
       {/* Monthly Budget Card */}
       <div className="bg-gradient-to-br from-purple-600 to-purple-700 dark:from-purple-700 dark:to-purple-800 rounded-xl p-6 text-white">
-        <div className="flex justify-between items-start mb-4">
+        <div className="flex flex-wrap justify-between items-start gap-x-4 gap-y-2 mb-4">
           <div>
             <h3 className="text-sm font-medium text-purple-100 mb-1">Monthly Limit</h3>
-            <div className="text-3xl font-bold">{formatCurrency(budget.monthlyLimit)}</div>
+            <div className="text-2xl sm:text-3xl font-bold">{formatCurrency(budget.monthlyLimit)}</div>
           </div>
           <div className="text-right">
             <div className="text-sm text-purple-100 mb-1">Spent This Month</div>
-            <div className="text-2xl font-bold">{formatCurrency(monthlySpent)}</div>
+            <div className="text-xl sm:text-2xl font-bold">{formatCurrency(monthlySpent)}</div>
           </div>
         </div>
 
