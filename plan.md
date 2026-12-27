@@ -9,7 +9,7 @@ A responsive **web application** for managing personal expenses, optimized for *
 * Simple and fast expense tracking
 * Clear insights into spending habits
 * Works smoothly on mobile browsers
-* Can be extended later (auth, sync, AI insights)
+* Can be extended later (sync, AI insights)
 
 ---
 
@@ -209,7 +209,6 @@ A responsive **web application** for managing personal expenses, optimized for *
 
 * PWA support (installable on mobile)
 * Cloud sync
-* User accounts
 * AI spending insights
 * Export to CSV
 

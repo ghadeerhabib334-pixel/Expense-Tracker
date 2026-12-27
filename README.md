@@ -25,6 +25,7 @@ A monthly budget is hard to act on at the till. This app answers a simpler quest
 - **Custom categories** with colours and a spending chart
 - **Daily and monthly reports**
 - **Light and dark themes**, following the system setting at first
+- **No account needed**: open the app and start
 
 ## How it works
 
@@ -52,9 +53,9 @@ npm run build    # type-check and production build
 ## Project structure
 
 ```text
-src/pages/        Dashboard, Sources, Reports, Settings, Login
+src/pages/        Dashboard, Sources, Reports, Settings
 src/components/   Forms, lists, budget card, charts, navigation
-src/store/        Expense and account state
+src/store/        Expense state
 src/utils/        Budget calculations, dates, storage
 src/types/        TypeScript types
 ```
@@ -67,7 +68,7 @@ React 18, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, date-fns
 
 ## Limits
 
-- **The login only separates sessions on one device.** Passwords are stored as salted hashes, but the expense data itself is not encrypted.
+- Data is not encrypted, so anyone using the same browser can see it.
 - Data stays in one browser and does not sync.
 
 ## License
