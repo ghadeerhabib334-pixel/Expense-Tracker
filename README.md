@@ -1,97 +1,75 @@
-# 💰 Web Expense Tracker
+# Expense Tracker
 
-A responsive web application for managing personal expenses, optimized for mobile-first usage.
+**A mobile-first web app for tracking spending against daily and monthly limits.** Whatever you don't spend today is added to tomorrow's limit.
+
+### [▶ Open the app](https://expense-tracker-five-khaki.vercel.app)
+
+<p>
+  <img src="docs/images/dashboard.jpg" alt="Dashboard with wallet and limits" width="24%">
+  <img src="docs/images/chart.jpg" alt="Spending by category" width="24%">
+  <img src="docs/images/sources.jpg" alt="Money sources" width="24%">
+  <img src="docs/images/dashboard-dark.jpg" alt="Dark theme" width="24%">
+</p>
+
+*Screenshots use sample data.*
+
+## Purpose
+
+A monthly budget is hard to act on at the till. This app answers a simpler question: **how much can I still spend today?**
 
 ## Features
 
-- ✅ Add, edit, and delete expenses
-- ✅ Category-based organization (Food, Transport, Bills, Entertainment, Shopping, Other)
-- ✅ Monthly budget tracking with visual indicators
-- ✅ Spending analytics with category breakdown charts
-- ✅ Local storage persistence (no login required)
-- ✅ Mobile-first responsive design
+- **Daily limit with carryover** and a separate monthly limit
+- **Wallet balance** that updates with every expense and transfer
+- **Money sources** in RON or EUR, with transfers to the wallet
+- **Custom categories** with colours and a spending chart
+- **Daily and monthly reports**
+- **Light and dark themes**, following the system setting at first
 
-## Tech Stack
+## How it works
 
-- **React** with **Vite**
-- **TypeScript**
-- **Tailwind CSS** for styling
-- **Zustand** for state management
-- **Recharts** for data visualization
-- **date-fns** for date handling
+```mermaid
+flowchart LR
+    P[Pages and forms] --> Z[Zustand stores]
+    Z --> P
+    Z <--> L[(Browser storage)]
+    Z --> C[Budget and carryover calculations]
+    C --> R[Dashboard, charts and reports]
+```
 
-## Getting Started
+**Carryover example:** with a limit of 80 RON, spending 50 today leaves 30, so tomorrow's limit is 110 RON.
 
-### Prerequisites
+## Run locally
 
-- Node.js (v18 or higher)
-- npm or yarn
+Requires Node.js 18 or newer.
 
-### Installation
-
-1. Install dependencies:
 ```bash
 npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-check and production build
 ```
 
-2. Start the development server:
-```bash
-npm run dev
+## Project structure
+
+```text
+src/pages/        Dashboard, Sources, Reports, Settings, Login
+src/components/   Forms, lists, budget card, charts, navigation
+src/store/        Expense and account state
+src/utils/        Budget calculations, dates, storage
+src/types/        TypeScript types
 ```
 
-3. Open your browser and navigate to `http://localhost:5173`
+The original plan is in [plan.md](plan.md).
 
-### Build for Production
+## Built with
 
-```bash
-npm run build
-```
+React 18, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, date-fns
 
-The built files will be in the `dist` directory.
+## Limits
 
-## Project Structure
-
-```
-/src
-  /components
-    ExpenseForm.tsx      # Form for adding/editing expenses
-    ExpenseList.tsx      # List of expenses
-    ExpenseItem.tsx      # Individual expense item
-    CategorySelect.tsx   # Category selection component
-    BudgetCard.tsx       # Budget display and management
-    Charts.tsx           # Spending charts
-
-  /pages
-    Dashboard.tsx        # Main dashboard page
-
-  /store
-    expensesStore.ts     # Zustand store for state management
-
-  /utils
-    calculations.ts      # Helper functions for calculations
-    storage.ts           # LocalStorage utilities
-
-  /types
-    Expense.ts           # Expense type definition
-    Category.ts          # Category type definition
-```
-
-## Usage
-
-1. **Set Your Budget**: Enter your monthly budget in the budget card
-2. **Add Expenses**: Click the "+" button to add a new expense
-3. **Track Spending**: View your spending breakdown by category in the charts
-4. **Manage Expenses**: Edit or delete expenses by clicking the respective icons
-
-## Future Enhancements
-
-- PWA support (installable on mobile)
-- Cloud sync
-- User accounts
-- AI spending insights
-- Export to CSV
+- **The login is a local demo, not real security.** Accounts and passwords are stored unencrypted in your browser, so don't reuse a real password.
+- Data stays in one browser and does not sync.
 
 ## License
 
 MIT
-
