@@ -15,7 +15,7 @@ export const Login = () => {
   const register = useAuthStore((state) => state.register);
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -28,7 +28,7 @@ export const Login = () => {
         setError('Password must be at least 4 characters');
         return;
       }
-      const success = register(email, username, password);
+      const success = await register(email, username, password);
       if (success) {
         navigate('/');
       } else {
@@ -39,7 +39,7 @@ export const Login = () => {
         setError('Please fill in all fields');
         return;
       }
-      const success = login(emailOrUsername, password);
+      const success = await login(emailOrUsername, password);
       if (success) {
         navigate('/');
       } else {

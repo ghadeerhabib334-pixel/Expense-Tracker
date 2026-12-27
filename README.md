@@ -67,7 +67,7 @@ React 18, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, date-fns
 
 ## Limits
 
-- **The login is a local demo, not real security.** Accounts and passwords are stored unencrypted in your browser, so don't reuse a real password.
+- **The login only separates sessions on one device.** Passwords are stored as salted hashes, but the expense data itself is not encrypted.
 - Data stays in one browser and does not sync.
 
 ## License
